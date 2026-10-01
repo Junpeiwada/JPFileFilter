@@ -1,0 +1,60 @@
+{
+  "name": "jpfilefilter",
+  "displayName": "JP File Filter",
+  "description": "エクスプローラー上部にボタンを追加し、ツリー表示のままファイル名で絞り込めるようにする。",
+  "version": "0.1.0",
+  "publisher": "junpeiwada",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Junpeiwada/JPFileFilter.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "explorer",
+    "filter",
+    "find",
+    "file tree"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jpfilefilter.open",
+        "title": "JP File Filter: ファイル名で絞り込み",
+        "shortTitle": "ファイル名で絞り込み",
+        "icon": "$(filter)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "jpfilefilter.open",
+          "when": "view == workbench.explorer.fileView",
+          "group": "navigation@0"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package",
+    "install-local": "npm run package && \"$(command -v code || echo '/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code')\" --install-extension jpfilefilter-$npm_package_version.vsix --force && echo \"\n======\n✅ インストールが正常に完了しました。VSCode をリロード（Cmd+Shift+P →『Developer: Reload Window』）すると新バージョンが有効になります。\n======\"",
+    "publish": "vsce publish",
+    "publish:patch": "vsce publish patch"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
