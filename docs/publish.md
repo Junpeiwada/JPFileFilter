@@ -6,6 +6,7 @@ VS Code Marketplace への公開・更新に関するメモ。
 
 ## 目次
 
+- [リリース履歴](#リリース履歴)
 - [通常の更新フロー（2回目以降）](#通常の更新フロー2回目以降)
   - [いちばん手軽（推奨）](#いちばん手軽推奨)
   - [大きめの変更のとき](#大きめの変更のとき)
@@ -23,9 +24,21 @@ VS Code Marketplace への公開・更新に関するメモ。
 
 ---
 
+## リリース履歴
+
+| 日付 | バージョン | コマンド | 内容 |
+|---|---|---|---|
+| 2026-10-01 | 0.1.0 | `npm run publish` | 初回公開（PAT を新規作成して `vsce login` し直してから公開） |
+
+---
+
 ## 通常の更新フロー（2回目以降）
 
 Marketplace は **同じバージョン番号での再公開を拒否する**ため、公開のたびにバージョンを上げる必要がある。
+
+> 事前に `npm install` しておくこと。未インストールのまま `npx vsce` を叩くと、改名前の古い `vsce@2.15` が取得されて動いてしまう（正規は devDependencies の `@vscode/vsce`）。
+>
+> `publish:patch` は内部で `npm version patch` を実行してコミット＋タグを作るので、作業ツリーをクリーンにしてから実行する。
 
 ### いちばん手軽（推奨）
 
@@ -79,10 +92,11 @@ npm run publish
 1. https://aex.dev.azure.com/me を開く（`dev.azure.com` に直接行くと有料の Azure Portal 契約 `signup.azure.com` に誘導されるので注意。**カード登録を求められたら間違った経路**）
 2. organization（`junpeiwada.visualstudio.com`）を選び、`https://dev.azure.com/junpeiwada/_usersSettings/tokens` を開く
 3. **New Token** で以下を設定:
-   - **Scopes**: 「Show all scopes」をクリック → **Marketplace** → **Manage** にチェック（これが必須。付け忘れると `Access Denied ... View user permissions` エラー）
-   - **Organization**: `All accessible organizations`（※ 2026年12月1日以降は非対応予定。個別 org スコープ + Marketplace Manage でも可）
-   - **Expiration**: 90日〜1年
-4. 生成されたトークンをコピー（この画面を閉じると二度と表示されない）
+   - **Name**: `vsce-publish`（後の Regenerate 手順はこの名前前提）
+   - **Organization**: `All accessible organizations`（※ 2026年12月1日以降は非対応予定。個別 org（`junpeiwada`）スコープ + Marketplace Manage でも可）
+   - **Expiration**: 既定の 30 days だとすぐ切れるので、Custom defined で 90日〜1年
+   - **Scopes**: Custom defined のまま、画面下の「Show all scopes」をクリック → **Marketplace** → **Manage** にチェック（これが必須。付け忘れると `Access Denied ... View user permissions` エラー）。他のスコープは不要
+4. **Create** → 生成されたトークンをコピー（この画面を閉じると二度と表示されない。今の値を後から確認する方法は無く、分からなくなったら再生成）
 
 ### トークンの使い方
 
@@ -97,6 +111,9 @@ export VSCE_PAT='<トークン>'
 npm run publish:patch
 ```
 
+- `vsce login` のプロンプト（`Personal Access Token for publisher 'junpeiwada':`）で ⌘V → Enter。**貼っても画面には何も表示されない**（パスワード入力と同じ）ので、1回だけ貼る。既にログイン済みなら上書き確認が出るので `y`
+- 成功すると `The Personal Access Token verification succeeded for the publisher 'junpeiwada'.` と出る（`DeprecationWarning` や vsce の更新案内は無視してよい）
+- 保存済みか・有効かの確認: `npx vsce ls-publishers`（`junpeiwada` が出れば保存済み）、`npx vsce verify-pat junpeiwada`
 - コピペ時に改行・空白が混入すると `Access Denied` になる。正常なトークンは 84 文字
 - トークンが切れたら Azure DevOps のトークン画面で **Regenerate**（再生成）
 
