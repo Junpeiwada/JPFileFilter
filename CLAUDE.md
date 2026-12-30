@@ -13,11 +13,14 @@ npm install
 npm run compile         # tsc で src/ → out/ にコンパイル
 npm run watch           # 監視コンパイル
 npm run package         # vsce で VSIX 生成
-npm run install-local   # VSIX 生成 → 手元の VS Code にインストール（その後 Reload Window が必要）
+npm run try             # 開発中の版を、普段と別の VS Code で開く（-- <フォルダ> で開く場所を指定）
+npm run install-store   # 普段の VS Code をストア版に入れ直す（その後 Reload Window が必要）
 npm run publish:patch   # patch を上げて Marketplace に公開（要 PAT。docs/publish.md 参照）
 ```
 
-テスト・lint は無い。動作確認は VS Code で F5（拡張機能開発ホスト）。
+テスト・lint は無い。動作確認は `npm run try` か、VS Code で F5（拡張機能開発ホスト）。
+
+普段の VS Code に手元の VSIX や、版を指定した導入（`@1.2.3` など）は使わない。その版に固定され、ストアからの自動更新が止まる。ストア版を上書きしても直らないので、`npm run install-store` で入れ直す。
 
 ## 構成
 

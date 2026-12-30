@@ -35,13 +35,13 @@ VS Code でこのフォルダを開いて F5（拡張機能開発ホスト）で
 
 Marketplace から「JP File Filter」で検索してインストールする（Settings Sync の拡張同期で他のマシンにも入る）。
 
-手元のソースから入れる場合:
+手元のソースを試す場合:
 
 ```bash
-npm run install-local   # コンパイル → VSIX 生成 → この VS Code にインストール（一発）
+npm run try   # 普段と別の VS Code で開く。普段の VS Code には入らない
 ```
 
-インストール後はウィンドウをリロード（⌘⇧P →「Developer: Reload Window」）すると反映される。
+普段の VS Code をストア版に入れ直すときは `npm run install-store` を実行し、ウィンドウをリロード（⌘⇧P →「Developer: Reload Window」）する。
 
 ## 公開
 
